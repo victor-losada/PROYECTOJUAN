@@ -1,3 +1,4 @@
+import { MessageCircle } from 'lucide-react'
 import type { Resena } from '@/lib/types'
 import { Reveal } from '@/components/motion/editorial-motion'
 
@@ -23,7 +24,14 @@ export function Reviews({ resenas }: { resenas: Resena[] }) {
               </Reveal>
             ))}
           </div>
-        ) : <p className="drip-review-empty">No hay reseñas todavía.</p>}
+        ) : (
+          <Reveal>
+            <div className="drip-review-empty">
+              <MessageCircle className="h-7 w-7" aria-hidden="true" />
+              <p>Todavía no hay reseñas.</p>
+            </div>
+          </Reveal>
+        )}
       </div>
     </section>
   )

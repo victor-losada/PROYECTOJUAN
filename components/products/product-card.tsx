@@ -95,19 +95,20 @@ export function ProductCard({ producto }: ProductCardProps) {
           </div>
         </Link>
         {canPurchase && (
-          <div className="pointer-events-none absolute bottom-0 left-0 right-0 max-h-[58%] overflow-y-auto p-3 opacity-0 transition-all duration-300 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 translate-y-2">
-            <div className="pointer-events-auto flex flex-col gap-2">
+          <div className="relative mt-3 rounded-lg border border-stone-200 bg-white p-3 transition-shadow duration-300 group-hover:shadow-md">
+            <div className="flex flex-col gap-2">
               <Button
                 type="button"
                 onClick={(e) => {
                   e.preventDefault()
                   handleAddToCart()
                 }}
-                className="w-full rounded-none bg-white text-xs tracking-wider text-stone-800 hover:bg-stone-800 hover:text-white"
+                className="w-full h-auto min-h-10 whitespace-normal rounded-md bg-stone-800 px-2 py-2 text-xs text-white hover:bg-stone-700"
               >
                 <Plus className="mr-2 h-4 w-4" />
                 AGREGAR AL CARRITO
               </Button>
+              {muestras.length > 0 && <p className="mt-1 text-xs font-medium text-stone-600">Muestras disponibles</p>}
               {muestras.map((m) => (
                 <Button
                   key={m.id}
@@ -117,7 +118,7 @@ export function ProductCard({ producto }: ProductCardProps) {
                     e.preventDefault()
                     handleAddMuestra(Number(m.id))
                   }}
-                  className="w-full rounded-none border-white/90 bg-white/95 text-[11px] leading-tight tracking-wide text-stone-800 hover:bg-stone-100"
+                  className="w-full h-auto min-h-9 whitespace-normal rounded-md border-stone-200 bg-stone-50 px-2 py-2 text-xs leading-tight text-stone-800 hover:bg-stone-100"
                 >
                   Muestra {m.cantidad} g — {formatPrice(Number(m.precio))}
                 </Button>

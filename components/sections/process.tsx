@@ -34,11 +34,11 @@ const steps = [
 
 export function ProcessSection() {
   return (
-    <section id="proceso" className="bg-secondary py-24">
-      <div className="mx-auto max-w-7xl px-6">
-        <div className="grid items-start gap-12 lg:grid-cols-2">
+    <section id="proceso" className="bg-[#e9e0d1] py-12 lg:py-16">
+      <div className="mx-auto max-w-6xl px-5 lg:px-8">
+        <div className="grid items-start gap-8 lg:grid-cols-2">
           {/* Left - Image or Video (desde panel admin → Contenido) */}
-          <div className="relative aspect-[3/4] rounded-md lg:sticky lg:top-24">
+          <div className="relative aspect-[4/3] max-h-[380px] rounded-md lg:sticky lg:top-24">
             <SectionMedia
               section="process"
               fallbackSrc="/images/process.png"
@@ -53,11 +53,11 @@ export function ProcessSection() {
             <p className="mb-3 text-xs uppercase tracking-[0.3em] text-muted-foreground">
               Del grano a la taza
             </p>
-            <h2 className="mb-12 font-serif text-4xl leading-tight text-foreground md:text-5xl">
+            <h2 className="mb-7 font-serif text-3xl leading-tight text-foreground md:text-5xl">
               <span className="text-balance">Cada paso importa</span>
             </h2>
 
-            <div className="flex flex-col gap-10">
+            <div className="flex flex-col gap-6">
               {steps.map((step, index) => (
                 <div key={step.title} className="flex gap-6">
                   <div className="flex flex-col items-center">

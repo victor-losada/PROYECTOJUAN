@@ -167,3 +167,11 @@ html {
     100% { opacity: 1; transform: translateY(0); }
   }
 }
+
+/* First paint motion, available before hydration. */
+@media (prefers-reduced-motion: no-preference) {
+ .drip-home .hero-reveal { animation: drip-first-image 4s cubic-bezier(.2,.75,.2,1) both !important; }
+ .drip-home .hero-copy { animation: drip-first-copy 2s .65s both !important; }
+ @keyframes drip-first-image { from { opacity: 0; clip-path: inset(12% 18% round 12px); } to { opacity: 1; clip-path: inset(0); } }
+ @keyframes drip-first-copy { from { opacity: 0; translate: 0 32px; } to { opacity: 1; translate: 0 0; } }
+}

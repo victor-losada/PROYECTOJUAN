@@ -40,6 +40,8 @@ export function SectionMedia({
           key={url}
           src={url}
           alt={alt}
+          loading="lazy"
+          decoding="async"
           className={cn('h-full w-full object-cover', imgClassName)}
         />
       )}

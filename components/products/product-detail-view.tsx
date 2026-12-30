@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { DepthFrame } from '@/components/motion/editorial-motion'
 import { ArrowLeft, Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useCart } from '@/components/cart/cart-provider'
@@ -90,8 +91,8 @@ export function ProductDetailView({ producto }: { producto: Producto }) {
   }
 
   return (
-    <div className="bg-stone-50/40 py-8 md:py-12">
-      <div className="mx-auto max-w-md px-4 md:max-w-2xl">
+    <div className="drip-detail py-8 md:py-12">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Link
           href="/#productos"
           className="mb-6 inline-flex items-center gap-2 text-sm text-stone-600 transition-colors hover:text-stone-900"
@@ -100,8 +101,9 @@ export function ProductDetailView({ producto }: { producto: Producto }) {
           Volver a la tienda
         </Link>
 
-        <article className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
-          <div className="relative aspect-4/3 bg-stone-100">
+        <article className="drip-detail-card">
+          <div className="drip-detail-photo relative bg-stone-100">
+            <DepthFrame className="h-full">
             <img
               src={producto.imagen_url || '/images/placeholder-coffee.jpg'}
               alt={producto.nombre}
@@ -110,6 +112,7 @@ export function ProductDetailView({ producto }: { producto: Producto }) {
                 !canPurchase && 'grayscale',
               )}
             />
+            </DepthFrame>
             {isNotAvailable && (
               <div className="absolute inset-0 flex items-center justify-center bg-white/80">
                 <span className="bg-red-700 px-4 py-2 text-xs tracking-wider text-white">
@@ -126,7 +129,7 @@ export function ProductDetailView({ producto }: { producto: Producto }) {
             )}
           </div>
 
-          <div className="space-y-6 p-6 md:p-8">
+          <div className="drip-detail-info space-y-6 p-5 md:p-8">
             <div>
               <p className="text-xs tracking-[0.25em] text-stone-500">
                 {categoriaLabel(producto.categoria).toUpperCase()}
@@ -134,7 +137,7 @@ export function ProductDetailView({ producto }: { producto: Producto }) {
                   ? ` · ${subcategoriaLabel(producto.categoria, producto.subcategoria)}`
                   : ''}
               </p>
-              <h1 className="mt-2 font-serif text-2xl text-stone-900 md:text-3xl">
+              <h1 className="mt-2 font-serif text-3xl leading-tight text-stone-900 md:text-4xl">
                 {producto.nombre}
               </h1>
               {producto.descripcion && (
@@ -169,6 +172,40 @@ export function ProductDetailView({ producto }: { producto: Producto }) {
               )}
             </div>
 
+            <div className="space-y-3 border-t border-stone-100 pt-6">
+              {canPurchase &&
+                tieneMuestras &&
+                muestras.map((m) => (
+                  <Button
+                    key={m.id}
+                    type="button"
+                    variant="outline"
+                    size="lg"
+                    className="min-h-12 h-auto w-full whitespace-normal rounded-md border-stone-300 px-3 py-3 text-stone-800 hover:bg-stone-100"
+                    onClick={() => handleAddMuestra(Number(m.id))}
+                  >
+                    <Plus className="mr-2 h-4 w-4" />
+                    Muestra {m.cantidad} g — {formatPrice(Number(m.precio))}
+                  </Button>
+                ))}
+              {canPurchase ? (
+                <Button
+                  type="button"
+                  size="lg"
+                  className="min-h-12 h-auto w-full whitespace-normal rounded-md bg-stone-800 px-3 py-3 text-white hover:bg-stone-900"
+                  onClick={handleAddBolsa}
+                >
+                  <Plus className="mr-2 h-4 w-4" />
+                  Agregar bolsa completa
+                </Button>
+              ) : (
+                <p className="text-center text-sm text-stone-500">
+                  {isNotAvailable
+                    ? 'Este producto no está disponible para la venta.'
+                    : 'Producto agotado. Vuelve pronto.'}
+                </p>
+              )}
+            </div>
             <section aria-labelledby="ficha-heading">
               <h2
                 id="ficha-heading"
@@ -207,40 +244,6 @@ export function ProductDetailView({ producto }: { producto: Producto }) {
               </dl>
             </section>
 
-            <div className="space-y-3 border-t border-stone-100 pt-6">
-              {canPurchase &&
-                tieneMuestras &&
-                muestras.map((m) => (
-                  <Button
-                    key={m.id}
-                    type="button"
-                    variant="outline"
-                    size="lg"
-                    className="h-12 w-full rounded-none border-stone-300 text-stone-800 hover:bg-stone-100"
-                    onClick={() => handleAddMuestra(Number(m.id))}
-                  >
-                    <Plus className="mr-2 h-4 w-4" />
-                    Muestra {m.cantidad} g — {formatPrice(Number(m.precio))}
-                  </Button>
-                ))}
-              {canPurchase ? (
-                <Button
-                  type="button"
-                  size="lg"
-                  className="h-12 w-full rounded-none bg-stone-800 text-white hover:bg-stone-900"
-                  onClick={handleAddBolsa}
-                >
-                  <Plus className="mr-2 h-4 w-4" />
-                  Agregar bolsa completa
-                </Button>
-              ) : (
-                <p className="text-center text-sm text-stone-500">
-                  {isNotAvailable
-                    ? 'Este producto no está disponible para la venta.'
-                    : 'Producto agotado. Vuelve pronto.'}
-                </p>
-              )}
-            </div>
           </div>
         </article>
       </div>

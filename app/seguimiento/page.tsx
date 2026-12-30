@@ -99,22 +99,23 @@ function TrackingContent() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8 lg:px-8 lg:py-12">
+    <div className="drip-tracking mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:py-16">
       <div className="max-w-3xl mx-auto">
-        <div className="text-center space-y-4 mb-8">
-          <h1 className="font-display text-3xl font-bold">Seguimiento de Pedido</h1>
+        <div className="text-center space-y-4 mb-8 drip-page-enter">
+          <h1 className="font-serif text-3xl md:text-5xl">Seguimiento de Pedido</h1>
           <p className="text-muted-foreground">
             Ingresa tu codigo de pedido o numero de telefono para ver el estado de tu compra
           </p>
         </div>
 
         {/* Search Form */}
-        <Card className="mb-6">
+        <Card className="mb-6 drip-track-card drip-page-enter">
           <CardContent className="pt-6">
             <div className="flex gap-3">
               <div className="flex-1">
                 <Input
-                  placeholder="Codigo de pedido (PED-2026-XXXX) o telefono"
+                  aria-label="Código de pedido o teléfono"
+                  placeholder="Código de pedido o teléfono"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
@@ -136,7 +137,7 @@ function TrackingContent() {
         {hasSearched && !isLoading && (
           <>
             {pedido ? (
-              <Card>
+              <Card className="drip-track-card drip-page-enter">
                 <CardHeader>
                   <div className="flex items-center justify-between flex-wrap gap-2">
                     <CardTitle className="font-display">
@@ -165,8 +166,8 @@ function TrackingContent() {
                 <CardContent className="space-y-6">
                   {/* Tracking Timeline */}
                   {pedido.estado !== 'cancelado' ? (
-                    <div className="relative">
-                      <div className="flex justify-between">
+                    <div className="relative isolate">
+                      <div className="grid grid-cols-4 gap-2">
                         {TRACKING_STEPS.map((step, index) => {
                           const currentStep = getCurrentStep(pedido.estado)
                           const isCompleted = index <= currentStep
@@ -176,7 +177,8 @@ function TrackingContent() {
                           return (
                             <div
                               key={step.estado}
-                              className="flex flex-col items-center relative z-10"
+                              className="flex min-w-0 flex-col items-center relative z-10"
+                              aria-current={isCurrent ? 'step' : undefined}
                             >
                               <div
                                 className={cn(
@@ -201,9 +203,9 @@ function TrackingContent() {
                         })}
                       </div>
                       {/* Progress line */}
-                      <div className="absolute top-6 left-6 right-6 h-0.5 bg-border -z-10">
+                      <div className="absolute top-6 left-[12.5%] right-[12.5%] h-0.5 bg-border -z-10">
                         <div
-                          className="h-full bg-primary transition-all"
+                          className="h-full bg-primary drip-track-progress"
                           style={{
                             width: `${(getCurrentStep(pedido.estado) / (TRACKING_STEPS.length - 1)) * 100}%`,
                           }}
@@ -267,7 +269,7 @@ function TrackingContent() {
                 </CardContent>
               </Card>
             ) : (
-              <Card>
+              <Card className="drip-track-card drip-page-enter">
                 <CardContent className="py-12 text-center">
                   <Package className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
                   <p className="font-medium">Pedido no encontrado</p>

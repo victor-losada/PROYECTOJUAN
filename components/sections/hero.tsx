@@ -1,21 +1,39 @@
 'use client'
 
+import { useEffect, useRef } from 'react'
 import { Button } from '@/components/ui/button'
 import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
-import { useSiteContentSection } from '@/hooks/use-site-content-section'
 
 const HERO_FALLBACK = '/images/herocafetal.png'
 
 export function Hero() {
-  const heroContent = useSiteContentSection('hero')
+  const scene = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const el = scene.current
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let frame = 0
+    const draw = () => {
+      frame = 0
+      const rect = el.getBoundingClientRect()
+      const progress = Math.max(0, Math.min(1, -rect.top / rect.height))
+      el.style.setProperty('--travel', `${progress * 24}%`)
+      el.style.setProperty('--zoom', `${1.08 + progress * .32}`)
+      el.style.setProperty('--copy-travel', `${progress * -90}px`)
+    }
+    const scroll = () => { if (!frame) frame = requestAnimationFrame(draw) }
+    window.addEventListener('scroll', scroll, { passive: true })
+    window.addEventListener('resize', scroll)
+    draw()
+    return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', scroll); window.removeEventListener('resize', scroll) }
+  }, [])
   const url = HERO_FALLBACK
-  const isVideo = heroContent?.content_type === 'video'
+  const isVideo = false
 
   return (
-    <section className="relative min-h-[100vh] flex items-center justify-center overflow-hidden">
+    <section ref={scene} className="relative min-h-[100svh] flex items-center justify-center overflow-hidden isolate bg-stone-950">
       {/* Background Video or Image */}
-      <div className="absolute inset-0">
+      <div className="absolute inset-0 hero-reveal"><div className="absolute inset-0 hero-depth">
         {isVideo ? (
           <video
             key={url}
@@ -35,16 +53,16 @@ export function Hero() {
             className="h-full w-full object-cover"
           />
         )}
-        <div className="absolute inset-0 bg-black/40" />
+        </div><div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/35 to-black/10" />
       </div>
       
       {/* Content Card - Frosted Glass Effect */}
-      <div className="relative z-10 mx-auto max-w-7xl px-6 py-24">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-24 hero-copy">
         <div className="max-w-2xl">
           <p className="mb-4 text-xs uppercase tracking-[0.3em] text-background/60">
             Cafe de una sola finca
           </p>
-          <h1 className="font-serif text-5xl leading-tight text-background md:text-7xl md:leading-tight">
+          <h1 className="font-serif text-5xl leading-[0.98] text-background md:text-8xl">
             <span className="text-balance">
               No es solo cafe.{" "}
               <span className="italic">Es origen.</span>
@@ -78,6 +96,15 @@ export function Hero() {
         </div>
       </div>
 
+      <div className="absolute bottom-8 left-6 z-10 flex items-center gap-3 text-xs uppercase tracking-[.25em] text-white/80" aria-hidden="true"><span className="h-10 w-px bg-white/60" /> Desliza para explorar</div>
+      <style jsx>{`
+        .hero-reveal { animation: reveal 1.45s cubic-bezier(.2,.75,.2,1) both; }
+        .hero-depth { transform: translate3d(0,var(--travel,0%),0) scale(var(--zoom,1.08)); will-change: transform; }
+        .hero-copy { transform: translate3d(0,var(--copy-travel,0px),0); animation: copy-in 1.2s .25s both; }
+        @keyframes reveal { from { clip-path: inset(12% 18% 12% 18% round 12px); opacity: .35; } to { clip-path: inset(0); opacity: 1; } }
+        @keyframes copy-in { from { opacity: 0; translate: 0 40px; } to { opacity: 1; translate: 0 0; } }
+        @media (prefers-reduced-motion: reduce) { .hero-reveal,.hero-copy { animation: none; } .hero-depth,.hero-copy { transform: none; } }
+      `}</style>
       {/* WhatsApp Button */}
       <a
         href="https://wa.me/573013101287?text=Hola%20Juan%20David%20buen%20dia,%20me%20interesa%20conocer%20mas%20sobre%20su%20cafe"

@@ -359,7 +359,7 @@ html {
   .drip-footer-grid { grid-template-columns: minmax(0,1fr); gap: 1.4rem; }
   .drip-footer-description { max-width: 100%; }
   .drip-footer-heading { margin-bottom: .65rem; }
-  .drip-footer-bottom { padding-bottom: .5rem; }
+  .drip-footer-bottom { padding-bottom: .5rem; padding-right: 4.5rem; }
 }
 
 .drip-detail { background: #f5eee1; }

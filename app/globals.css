@@ -141,3 +141,16 @@ html {
 .text-balance {
   text-wrap: balance;
 }
+
+/* Storefront motion */
+@media (prefers-reduced-motion: no-preference) {
+ .hero-reveal { animation-duration: 4s !important; }
+ .hero-copy { animation-duration: 2s !important; animation-delay: .65s !important; }
+ @keyframes drip-scroll { from { opacity: .55; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+ @supports (animation-timeline: view()) {
+ :is(#origen,#proceso,#resenas,#productos) h2, #origen .space-y-8 > div, #proceso .flex-col.gap-10 > div, #resenas .grid > div, #productos .grid > * { animation: drip-scroll linear both; animation-timeline: view(); animation-range: entry 0% entry 85%; }
+ }
+ #productos .grid img { transition: transform .55s ease; }
+ @media (hover: hover) and (pointer: fine) { #productos .grid > *:hover img { transform: perspective(900px) rotateY(-5deg) scale(1.045); } }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

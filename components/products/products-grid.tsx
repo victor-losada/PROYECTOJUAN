@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { Reveal } from '@/components/motion/editorial-motion'
 import { ProductCard } from './product-card'
 import { Button } from '@/components/ui/button'
 import {
@@ -35,38 +36,33 @@ export function ProductsGrid({ productos }: ProductsGridProps) {
   })
 
   return (
-    <section id="productos" className="py-16 lg:py-24 bg-stone-50">
-      <div className="container mx-auto px-4 lg:px-8">
-        {/* Header */}
-        <div className="text-center mb-12">
-          <p className="text-xs tracking-[0.3em] text-stone-500 mb-4">
-            NUESTRA TIENDA
-          </p>
-          <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl italic text-stone-800 mb-4">
-            Cafe de origen unico
-          </h2>
-          <p className="text-stone-500 max-w-2xl mx-auto">
-            Cada bolsa viene directamente de nuestra finca, tostada en pequeños
-            lotes para garantizar frescura y calidad excepcional.
-          </p>
-        </div>
+    <section id="productos" className="drip-catalog scroll-mt-24">
+      <div className="drip-editorial-shell">
+        <Reveal className="drip-catalog-heading">
+          <div>
+            <p className="drip-eyebrow">Nuestra tienda</p>
+            <h2>Café de <em>origen único.</em></h2>
+          </div>
+          <p>Cada bolsa viene directamente de nuestra finca, tostada en pequeños lotes para garantizar frescura y calidad excepcional.</p>
+        </Reveal>
 
         {/* Category Filters */}
-        <div className="flex flex-wrap justify-center gap-3 mb-8">
+        <div className="drip-catalog-filters" role="group" aria-label="Categorías">
           {CATEGORIAS.map((categoria) => (
             <Button
               key={categoria.value}
               variant="ghost"
               size="sm"
+              aria-pressed={categoriaActiva === categoria.value}
               onClick={() => {
                 setCategoriaActiva(categoria.value)
                 setSubcategoriaActiva(null)
               }}
               className={cn(
-                'rounded-none border-b-2 border-transparent px-4 py-2 text-xs tracking-widest transition-all hover:bg-transparent',
+                'drip-filter',
                 categoriaActiva === categoria.value
-                  ? 'border-stone-800 text-stone-800'
-                  : 'text-stone-500 hover:text-stone-800',
+                  ? 'drip-filter-active'
+                  : 'drip-filter-inactive',
               )}
             >
               {categoria.label.toUpperCase()}
@@ -76,18 +72,22 @@ export function ProductsGrid({ productos }: ProductsGridProps) {
 
         {/* Subcategory Filters */}
         {categoriaActiva !== 'todos' && SUBCATEGORIAS[categoriaActiva] && (
-          <div className="flex flex-wrap justify-center gap-2 mb-12">
+          <div className="drip-subfilters" role="group" aria-label="Subcategorías">
+            <Button variant="ghost" size="sm" aria-pressed={subcategoriaActiva === null}
+              onClick={() => setSubcategoriaActiva(null)}
+              className={cn('drip-filter', subcategoriaActiva === null && 'drip-filter-active')}>Todos</Button>
             {SUBCATEGORIAS[categoriaActiva].map((sub) => (
               <Button
                 key={sub.value}
                 variant="ghost"
                 size="sm"
+                aria-pressed={subcategoriaActiva === sub.value}
                 onClick={() => setSubcategoriaActiva(sub.value)}
                 className={cn(
-                  'text-xs px-3 py-1',
+                  'drip-filter',
                   subcategoriaActiva === sub.value
-                    ? 'text-stone-800 underline'
-                    : 'text-stone-500 hover:text-stone-800',
+                    ? 'drip-filter-active'
+                    : 'drip-filter-inactive',
                 )}
               >
                 {sub.label}
@@ -96,8 +96,8 @@ export function ProductsGrid({ productos }: ProductsGridProps) {
           </div>
         )}
 
-        {/* Products Grid */}
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <p className="drip-results-count" aria-live="polite">{productosFiltrados.length} {productosFiltrados.length === 1 ? 'producto' : 'productos'}</p>
+        <div className="drip-catalog-grid grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {productosFiltrados.map((producto) => (
             <ProductCard key={producto.id} producto={producto} />
           ))}

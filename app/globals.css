@@ -154,3 +154,16 @@ html {
  @media (hover: hover) and (pointer: fine) { #productos .grid > *:hover img { transform: perspective(900px) rotateY(-5deg) scale(1.045); } }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Overlay the homepage navigation without changing other routes. */
+.drip-home > header { margin-bottom: -4rem; background: rgba(255,255,255,.94); backdrop-filter: blur(12px); }
+.drip-home > main > section:first-child { min-height: 100svh; }
+.drip-home .hero-copy { padding-top: 7rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .drip-home > header { animation: drip-nav-reveal 4s cubic-bezier(.2,.75,.2,1) both; }
+  .drip-home > header:focus-within, .drip-home > header:hover { animation: none; }
+  @keyframes drip-nav-reveal {
+    0%, 25% { opacity: 0; transform: translateY(-12px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+}
